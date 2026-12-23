@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0706">
+<title>Нарисуй игрушку · Живая ёлка</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/theme.css">
+<link rel="stylesheet" href="/static/draw.css">
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main class="pick" id="pick" hidden>
+  <header><h1>Какая будет игрушка?</h1><p>Она появится на большой ёлке</p></header>
+  <div class="shapes" id="shapes"></div>
+</main>
+<main id="studio" hidden>
+  <header>
+    <button class="back" id="back" aria-label="Выбрать другую игрушку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Формы</button>
+    <h1 id="shapeName"></h1><p id="tip"></p>
+  </header>
+
+  <section class="stage">
+    <div class="toy" id="toy">
+      <svg class="cap" viewBox="0 0 80 62" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8a622a"/><stop offset=".35" stop-color="#f9e6b4"/><stop offset=".6" stop-color="#d0a255"/><stop offset="1" stop-color="#7a5523"/></linearGradient></defs>
+        <path d="M40 4a11 11 0 1 1-.1 0" fill="none" stroke="url(#g)" stroke-width="4"/>
+        <path d="M18 30q22-9 44 0l4 30q-26-8-52 0z" fill="url(#g)"/>
+        <path d="M24 31l-3 25M34 28l-1 26M46 28l1 26M56 31l3 25" stroke="#7a5523" stroke-opacity=".5" stroke-width="2"/>
+      </svg>
+      <canvas id="pad" width="1024" height="1024" role="img" aria-label="Холст: рисуй пальцем"></canvas>
+      <div class="glass" aria-hidden="true"></div>
+      <p class="hint" id="hint">Рисуй здесь<br>что угодно</p>
+    </div>
+  </section>
+
+  <section class="tools" id="tools">
+    <div class="row colors" id="colors" role="group" aria-label="Цвет кисти"></div>
+    <div class="row">
+      <div class="seg" id="sizes" role="group" aria-label="Толщина">
+        <button data-size="14" aria-label="Тонкая"><i style="--d:6px"></i></button>
+        <button data-size="34" aria-label="Средняя"><i style="--d:12px"></i></button>
+        <button data-size="80" aria-label="Толстая"><i style="--d:21px"></i></button>
+      </div>
+      <button class="tool" id="eraser" aria-pressed="false">Ластик</button>
+      <button class="tool" id="mirror" aria-pressed="false">Узор ×6</button>
+    </div>
+    <div class="row">
+      <div class="bases" id="bases" role="group" aria-label="Цвет игрушки"></div>
+      <button class="tool" id="undo">Отменить</button>
+      <button class="tool" id="clear">Очистить</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <button class="btn gold send" id="send" disabled>Отправить на ёлку</button>
+  </section>
+
+  <section class="done" id="done" hidden>
+    <h2 tabindex="-1" id="doneTitle">Отправлено на проверку</h2>
+    <p>Когда организаторы одобрят рисунок, он прилетит на ёлку. Следи за большим экраном!</p>
+    <button class="btn gold" id="again">Нарисовать ещё</button>
+    <p class="wait" id="wait"></p>
+  </section>
+</main>
+<script type="module" src="/static/draw.js"></script>
+</body>
+</html>

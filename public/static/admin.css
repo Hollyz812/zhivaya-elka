@@ -1,0 +1,47 @@
+body{background:linear-gradient(#1e0b0f,var(--ink) 40%) fixed}
+.login{min-height:100dvh;max-width:380px;margin:auto;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.login h1{font-size:42px;margin-bottom:14px}
+.login label{font-weight:600;color:var(--mute)}
+.login input{height:56px;padding:0 16px;font-size:18px;background:#1c100f;border:1px solid var(--line);border-radius:4px}
+.err{min-height:22px;color:#ffb39b;font-size:15px}
+.app{height:100dvh;max-width:760px;margin:auto;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:max(8px,env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:4px}
+nav button,.exit{height:48px;padding:0 13px;border:0;background:none;border-radius:4px;font-weight:650;color:var(--mute)}
+nav [aria-pressed=true]{background:rgba(214,174,105,.16);color:var(--ivory)}
+nav b{margin-left:5px;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.exit{font-weight:500;font-size:14px}
+.offline{background:#7a2b1c;text-align:center;padding:9px;font-weight:600}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 14px max(14px,env(safe-area-inset-bottom));gap:10px}
+.card{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+.card img{width:min(100cqw,100cqh);height:min(100cqw,100cqh);filter:drop-shadow(0 12px 24px rgba(0,0,0,.6));transition:opacity .12s}
+.card img.loading{opacity:0}
+.empty{text-align:center;color:var(--mute)}
+.empty span{display:block;font:600 34px var(--serif);color:var(--gold-hi);margin-bottom:6px}
+.age{text-align:center;font-size:14px;color:var(--mute);min-height:20px}
+.strip{display:flex;gap:8px;overflow-x:auto;min-height:58px;padding:3px;scrollbar-width:none}
+.strip button{flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#2a1614}
+.strip [aria-pressed=true]{box-shadow:0 0 0 2px var(--gold-hi)}
+.strip img{width:100%;display:block}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#queue .actions .btn{height:clamp(76px,13vh,104px);font-size:21px}
+.btn.no{background:#7d1f2c;border-color:#c25563;color:#fff}
+.btn.yes{background:#1f7048;border-color:#57b585;color:#fff}
+#tree{overflow-y:auto;display:block}
+.note{color:var(--mute);font-size:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px}
+.grid div{text-align:center}
+.grid img{width:100%;aspect-ratio:1;display:block}
+.grid .waiting img{opacity:.55}
+.grid small{display:block;color:var(--mute);margin:5px 0}
+.grid button{width:100%;height:46px;border:1px solid #a14450;border-radius:4px;background:#3a1219;font-weight:650;font-size:15px}
+dialog{width:min(92vw,380px);border:1px solid var(--line);border-radius:8px;background:#1d0f0e;color:var(--ivory);text-align:center;padding:22px}
+dialog::backdrop{background:rgba(5,2,2,.8)}
+dialog img{width:150px;height:150px}
+dialog h2{font-size:32px;margin:8px 0}
+dialog p{color:var(--mute);margin-bottom:18px}
+.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-20px);background:var(--ivory);color:#2a1208;font-weight:650;padding:11px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* Фон как хвоя: на нём видны и светлые, и тёмные рисунки любой формы */
+.card img,.strip button,.grid img,dialog img{background:#456353;border-radius:10px}
+.card img{padding:10px}.strip button{border-radius:8px;overflow:hidden}.grid img,dialog img{padding:6px}

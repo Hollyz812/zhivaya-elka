@@ -1,0 +1,76 @@
+html,body{overscroll-behavior:none}
+body{background:radial-gradient(90% 55% at 50% 32%,#4a1420 0,#240b10 55%,var(--ink) 100%) fixed}
+main{position:relative;height:100dvh;min-height:560px;max-width:520px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+header{text-align:center}
+h1{font-size:clamp(28px,8.4vw,38px);line-height:1}
+header p{margin-top:5px;font-size:14px;color:var(--mute)}
+.stage{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+.toy{position:relative;--s:min(100cqw,100cqh - 38px);width:var(--s);height:var(--s);margin-top:38px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.cap{position:absolute;left:50%;top:-44px;width:66px;transform:translateX(-50%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.glass{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(17% 9% at 29% 16%,rgba(255,255,255,.42),transparent 100%),radial-gradient(circle at 40% 34%,transparent 52%,rgba(20,3,8,.42) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,232,184,.3),inset -8px -12px 30px rgba(255,196,110,.13)}
+.hint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:italic 500 27px var(--serif);color:rgba(247,236,210,.75);transition:opacity .3s}
+.toy.used .hint{opacity:0}
+.tools{display:grid;gap:9px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.colors{gap:0}
+.colors button{flex:1;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.colors i,.bases i{display:block;width:29px;height:29px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.22);transition:transform .15s,box-shadow .15s}
+.colors [aria-pressed=true] i{transform:scale(1.12);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--gold-hi)}
+.colors .glitter i{background:conic-gradient(#fff3c4,#c08a36,#ffe9a8,#a8742a,#fff3c4,#c08a36,#fff3c4)}
+.seg,.bases{display:flex;border:1px solid var(--line);border-radius:4px;background:rgba(12,7,6,.45)}
+.seg{flex:1.25}
+.seg button,.bases button{flex:1;min-width:38px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.seg i{width:var(--d);height:var(--d);border-radius:50%;background:var(--mute)}
+.seg [aria-pressed=true]{background:rgba(214,174,105,.2)}
+.seg [aria-pressed=true] i{background:var(--gold-hi)}
+.bases i{width:23px;height:23px}
+.bases [aria-pressed=true] i{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--gold)}
+.tool{flex:1;min-width:0;height:46px;padding:0 6px;border:1px solid var(--line);border-radius:4px;background:rgba(12,7,6,.45);font-size:14px;font-weight:600;white-space:nowrap}
+.tool[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1208}
+.tool:disabled{opacity:.4}
+.msg{min-height:19px;text-align:center;font-size:14px;color:#ffc9a3}
+.send{width:100%;font-size:17px;margin-top:-3px}
+.done{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;padding-bottom:12vh;animation:rise .7s both}
+.done h2{font-size:clamp(34px,10vw,46px);line-height:1.05;outline:0}
+.done p{color:var(--mute);line-height:1.5;max-width:34ch;margin-inline:auto}
+.done .btn{margin-top:8px}
+.done .wait{font-size:14px;min-height:21px;font-variant-numeric:tabular-nums}
+.sent header{visibility:hidden}
+.sent .stage{position:absolute;inset:80px 16px 40%;pointer-events:none}
+.sent .toy{animation:fly 1.7s cubic-bezier(.5,-.25,.6,1) forwards}
+@keyframes fly{25%{transform:translateY(4%) scale(.62) rotate(-7deg)}55%{transform:translateY(-12%) scale(.5) rotate(9deg)}100%{transform:translateY(-130vh) scale(.18) rotate(-14deg);visibility:hidden}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.done{animation-delay:.9s}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-10px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff6df;opacity:var(--o);animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{to{transform:translate(var(--w),105vh)}}
+@media (max-height:640px){header p{display:none}main{gap:6px;min-height:480px}.tools{gap:6px}}
+@media (orientation:landscape) and (max-height:520px){main{max-width:none;min-height:0;display:grid;grid-template:auto 1fr/1fr 1fr;column-gap:20px}header{grid-column:2}.stage{grid-row:1/3;grid-column:1}.tools,.done{grid-column:2;padding:0}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.sent .toy{animation-duration:.01s}.done{animation:none}}
+
+/* формы */
+.toy:not(.ball) .cap,.toy:not(.ball) .glass{display:none}
+.toy:not(.free) .hint{display:none}
+.toy.ball canvas{border-radius:50%}
+.toy:not(.ball){margin-top:0;--s:min(100cqw,100cqh)}
+.toy.free::before{content:"";position:absolute;inset:0;border:2px dashed rgba(214,174,105,.5);border-radius:18px;background:rgba(255,226,170,.06)}
+.hint{text-align:center}
+.stage::before{content:"";grid-area:1/1;width:100%;height:100%;background:radial-gradient(closest-side,rgba(255,190,110,.2),transparent)}
+.toy{grid-area:1/1}
+#studio header{position:relative;min-height:46px}
+#studio h1{font-size:30px}
+.back{position:absolute;left:-6px;top:-3px;height:44px;padding:0 8px 0 2px;border:0;background:none;display:flex;align-items:center;gap:2px;color:var(--gold-hi);font-size:14px;font-weight:600}
+.back svg{width:22px}
+.bases button{min-width:33px}
+.tool{font-size:13.5px}
+.pick{height:auto;min-height:100dvh;gap:18px}
+.pick h1{font-size:clamp(29px,8.8vw,38px)}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-content:center}
+.shapes button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(12,7,6,.42);font-size:14px;font-weight:600}
+.shapes button:active{transform:scale(.97);background:rgba(214,174,105,.18)}
+.shapes canvas{position:static;width:76%;height:auto;aspect-ratio:1;touch-action:auto;cursor:pointer}
+.shapes .free{grid-column:span 2;justify-content:space-between}
+.shapes .free canvas{width:auto;height:min(21vw,110px);aspect-ratio:2}

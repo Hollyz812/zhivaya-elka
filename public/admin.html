@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0706">
+<meta name="robots" content="noindex">
+<title>Модерация · Живая ёлка</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/theme.css">
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<form class="login" id="login" hidden>
+  <h1>Модерация ёлки</h1>
+  <label for="password">Пароль</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn gold">Войти</button>
+</form>
+
+<div class="app" id="app" hidden>
+  <header>
+    <nav>
+      <button id="tabQueue" aria-pressed="true">Очередь <b id="nQueue">0</b></button>
+      <button id="tabTree" aria-pressed="false">На ёлке <b id="nTree">0</b></button>
+    </nav>
+    <button class="exit" id="logout">Выйти</button>
+  </header>
+  <p class="offline" id="offline" role="status" hidden>Нет связи, переподключаемся…</p>
+
+  <main id="queue">
+    <div class="card" id="card">
+      <img id="big" alt="Рисунок гостя на проверке">
+      <p class="empty" id="empty" hidden><span>Очередь пуста</span>Новые рисунки появятся здесь сами</p>
+    </div>
+    <p class="age" id="age"></p>
+    <div class="strip" id="strip"></div>
+    <div class="actions">
+      <button class="btn no" id="reject" disabled>Отклонить</button>
+      <button class="btn yes" id="accept" disabled>Принять</button>
+    </div>
+  </main>
+
+  <main id="tree" hidden>
+    <p class="note" id="treeNote"></p>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<dialog id="confirm">
+  <img id="confirmImg" alt="Игрушка, которую нужно снять">
+  <h2>Снять с ёлки?</h2>
+  <p>Рисунок удалится, вернуть его нельзя.</p>
+  <div class="actions"><button class="btn" id="keep">Оставить</button><button class="btn no" id="take">Снять</button></div>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
+<script type="module" src="/static/admin.js"></script>
+</body>
+</html>
